@@ -752,9 +752,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));margin-bottom:12px}
         <button onclick="switchToTasksView()" class="nav-tasks-btn">
           <i class="fa-solid fa-list-check"></i> المهام
         </button>
-        <button onclick="switchToExamsView()" class="nav-exams-btn">
-          <i class="fa-solid fa-graduation-cap"></i> الأسئلة
-        </button>
+        <button onclick="goNav('plan')" class="nav-exams-btn"><i class="fa-solid fa-snowflake"></i> الخطة</button>
         <button onclick="document.getElementById('feedbackModal').style.display='flex'" class="feedback-trigger-btn" title="ملاحظة">
           <i class="fa-solid fa-comment-dots"></i>
         </button>
@@ -948,7 +946,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));margin-bottom:12px}
   <nav class="bottom-nav" id="bottomNav">
     <button data-n="schedule" onclick="goNav('schedule')"><i class="fa-solid fa-calendar-days"></i><span>الجدول</span></button>
     <button data-n="exams" onclick="goNav('exams')"><i class="fa-solid fa-award"></i><span>الامتحانات</span></button>
-    <button data-n="bank" onclick="goNav('bank')"><i class="fa-solid fa-graduation-cap"></i><span>الأسئلة</span></button>
+    <button data-n="plan" onclick="goNav('plan')"><i class="fa-solid fa-snowflake"></i><span>الخطة</span></button>
     <button data-n="tasks" onclick="goNav('tasks')"><i class="fa-solid fa-list-check"></i><span>المهام</span></button>
   </nav>
 
@@ -980,7 +978,10 @@ header{padding-top:calc(8px + env(safe-area-inset-top));margin-bottom:12px}
       { title: "Practical anatomy, histology (1)", date: "2026-12-21", time: "08:30 ص", day: "الإثنين", week: "الأسبوع 14", type: "عملي OSPE" },
       { title: "Practical anatomy, histology (2)", date: "2026-12-22", time: "08:30 ص", day: "الثلاثاء", week: "الأسبوع 14", type: "عملي OSPE" },
       { title: "Practical physiology", date: "2026-12-24", time: "08:30 ص", day: "الخميس", week: "الأسبوع 14", type: "عملي OSPE" },
-      { title: "بداية امتحانات الفاينل (Final Exam)", date: "2027-01-03", time: "09:00 ص", day: "الأحد", week: "الأسبوع 16", type: "Final" }
+      { title: "فاينل: حقوق الإنسان + Medical terminology", date: "2026-12-24", time: "09:30 ص - 10:30 ص", day: "الخميس", week: "الأسبوع 14", type: "Final" },
+      { title: "فاينل: Musculoskeletal and integumentary systems", date: "2027-01-05", time: "09:30 ص - 12:30 م", day: "الثلاثاء", week: "الأسبوع 16", type: "Final" },
+      { title: "فاينل: Basics structure and function", date: "2027-01-17", time: "09:30 ص - 12:30 م", day: "الأحد", week: "الأسبوع 18", type: "Final" },
+      { title: "فاينل: Professional practice I", date: "2027-01-21", time: "12:30 م - 01:30 م", day: "الخميس", week: "الأسبوع 18", type: "Final" }
     ];
 
     const defaultTasks = [
@@ -1818,5 +1819,152 @@ header{padding-top:calc(8px + env(safe-area-inset-top));margin-bottom:12px}
 
     function toggleReviewMode(onlyIncorrect) { renderReviewQuestions(onlyIncorrect); }
   </script>
+<style>
+html.xmas{--border-glow:rgba(250,204,21,.22);--border-glow-hover:rgba(239,68,68,.55)}
+html.xmas body{background-image:radial-gradient(circle at 10% 0,rgba(220,38,38,.2),transparent 40%),radial-gradient(circle at 95% 20%,rgba(22,163,74,.18),transparent 45%)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:9999}
+.lights{display:flex;justify-content:space-around;font-size:9px;line-height:12px;border-top:1px solid #166534;direction:ltr}
+.lights i{font-style:normal;animation:tw 2.4s infinite alternate}.lights i:nth-child(2n){animation-delay:1.2s}
+@keyframes tw{to{opacity:.3}}
+body.plan-on .app-container>:not(#plan){display:none!important}
+#plan{display:none;padding-bottom:90px}body.plan-on #plan{display:block}
+.box{background:var(--bg-card);border:1px solid var(--border-glow);border-radius:16px;padding:14px;margin-bottom:10px;color:var(--text-white);font-size:.82rem;line-height:1.8}
+.box.warn{border-color:#f59e0b;background:#3a2604}
+.box.danger{border:2px solid #ef4444;background:#450a0a;box-shadow:0 0 28px #ef444488}
+.box.win{border:2px solid #facc15;background:linear-gradient(135deg,#14532d,#713f12);box-shadow:0 0 24px #facc1566}
+.box h3{font-size:1.05rem}.box summary{cursor:pointer;font-weight:900}
+.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid #ffffff14;cursor:pointer}
+.task input{width:22px;height:22px;accent-color:#16a34a;flex:none}
+.task small{display:block;color:var(--text-dim);direction:rtl}.task.ok b{text-decoration:line-through;opacity:.5}
+.bar{height:8px;background:#ffffff1c;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#dc2626,#facc15,#16a34a)}
+#planBanner{cursor:pointer}
+</style>
+<script>
+(() => {
+  const XMAS = new Date() < new Date(2027, 1, 1); // Christmas theme expires on 1 Feb 2027
+  const EXAM = new Date(2027, 0, 5, 9, 30), KEY = 'med_msk_plan_v1';
+  // [title, minutes, W = written + MCQ / M = MCQ only, extra]
+  const DAYS = [
+    [['Brachial plexus injuries (Erb & Klumpke)',50,'W'],['Cubital fossa',45,'W'],['Physio: Muscle proteins',40,'M'],['ارسم الـ brachial plexus من الذاكرة',20,'',1]],
+    [['Ulnar nerve',70,'W'],['Median nerve',70,'W'],['Carpal tunnel syndrome',40,'W'],['Physio: Synaptic transmission',60,'W'],['Physio: Neuromuscular transmission',45,'M'],['أسئلة على أعصاب الـ upper limb',30,'',1]],
+    [['Histology: Muscle (p153-160)',100,'W'],['أسئلة كتابية 1-4 (muscle LM/EM, end plate, spindle)',60,'W'],['Physio: Changes accompanying contraction',80,'W'],['Physio: Excitation-contraction coupling',50,'M'],['ارسم الـ sarcomere',20,'',1]],
+    [['Palmar arches',45,'W'],['Intrinsic muscles of hand',70,'M'],['Brachial artery',40,'M'],['Extensor retinaculum',40,'M'],['Anatomical snuffbox',30,'M'],['Superficial veins of upper limb',30,'M'],['مراجعة سريعة لأيام 1-3',40,'',1]],
+    [['Histology: Skin (p161-172)',110,'W'],['أسئلة كتابية 5-10 (epidermis, cells, glands)',90,'W'],['Physio: Skin',60,'M'],['MCQ على الـ skin',30,'',1]],
+    [['Great saphenous vein',45,'W'],['Anterior compartment of leg + arteries',75,'W'],['Lateral compartment',40,'W'],['Posterior compartment',60,'W'],['Physio: Smooth muscle',70,'W'],['MCQ على الـ leg',30,'',1]],
+    [['Common fibular nerve',60,'W'],['Inversion & eversion',45,'W'],['Tibial nerve',50,'M'],['Foot arches',45,'M'],['Physio: Calcium homeostasis',80,'W'],['جدول مقارنة لأعصاب الرجل',25,'',1]],
+    [['Knee joint (menisci, ACL/PCL, unlocking)',90,'M'],['Hip joint',40,'M'],['Histology: Cartilage (p130-137)',70,'M'],['Histology: Bone (p138-147)',90,'M'],['MCQ على الـ joints',30,'',1]],
+    [['مراجعة Anatomy upper limb (تسميع)',150,'W'],['مراجعة Anatomy lower limb (تسميع)',140,'W'],['حل MCQ شامل anatomy',60,'M'],['ارجع لأضعف 3 مواضيع',45,'',1]],
+    [['اكتب الـ10 أسئلة histology من غير ما تبص',120,'W'],['سمّع Physio written (4 مواضيع)',120,'W'],['Physio MCQ only (4 مواضيع)',70,'M'],['MCQ cartilage & bone',40,'M'],['امتحان تجريبي كامل',60,'',1]],
+    [['مراجعة العناوين والرسومات',90,'W'],['نقط ضعفك بس',60,'W'],['جهز أدواتك ونام قبل 11',15,''],['تقليب MCQ خفيف',30,'',1]]
+  ];
+  const Q = ['كل ✔️ النهاردة هي راحة بال يوم الامتحان','مش لازم تكون متحمس، لازم تبدأ','الدكتور اللي نفسك تكونه بيتبني دلوقتي','ساعة تركيز أحسن من تلاتة وموبايلك جنبك','التعب هيروح، والتقدير هيفضل'];
+  let S = {done:{}, start:{}};
+  try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY))); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const date = i => new Date(2026, 11, 25 + i);
+  const left = i => DAYS[i].map((t, j) => !t[3] && !S.done[i+'-'+j] ? t[1] : 0).filter(Boolean);
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  const hrs = m => (m / 60).toFixed(1) + ' ساعة';
+  const clock = m => { const h = Math.floor(m/60) % 24; return `${h%12||12}:${String(m%60).padStart(2,'0')} ${h<12?'ص':'م'}`; };
+  const open = {};
+
+  const host = document.querySelector('.app-container');
+  const plan = document.createElement('div'); plan.id = 'plan';
+  const banner = document.createElement('div'); banner.id = 'planBanner';
+  host.appendChild(plan);
+  document.getElementById('mainDashboardView').prepend(banner);
+  banner.onclick = () => goNav('plan');
+
+  function status() {
+    const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const t = Math.round((today - date(0)) / 864e5);
+    const late = DAYS.map((_, i) => i).filter(i => i < t && left(i).length);
+    const debt = sum(late.map(i => sum(left(i))));
+    const rest = t >= 0 && t < DAYS.length ? sum(left(t)) : 0;
+    const mins = 1440 - now.getHours()*60 - now.getMinutes();
+    let level = '', msg = Q[now.getDate() % Q.length];
+    if (now >= EXAM) msg = 'بالتوفيق يا دكتور، تعبك مش هيضيع 🎓';
+    else if (t >= 0 && t < DAYS.length) {
+      if (!rest && !late.length) { level = 'win'; msg = '🏆 إنت من الشطار! قفلت يومك ومفيش عليك أي تراكم. ارتاح وإنت مستاهل.'; }
+      else if (rest && (now.getHours() >= 21 || rest*1.2 > mins)) { level = 'danger'; msg = `🚨 الخطر! فاضل ${hrs(rest)} أساسي واليوم بيخلص بعد ${hrs(mins)}. اللي هتسيبه هيقابلك ليلة الامتحان. سيب الموبايل حالًا.`; }
+      else if (late.length) { level = 'warn'; msg = `⚠️ إنت بتتراكم: ${late.length} يوم ناقص (${hrs(debt)}). زوّد ${hrs(debt / Math.max(1, DAYS.length - t))} كل يوم لحد ما تلحق.`; }
+      else if (rest && now.getHours() >= 18) { level = 'warn'; msg = `⏰ الوقت بيجري وفاضل ${hrs(rest)}. ممنوع تنام قبل ما تخلص.`; }
+    }
+    return {now, t, late, level, msg};
+  }
+
+  function render() {
+    const s = status();
+    const all = DAYS.flatMap((d, i) => d.map((x, j) => [x, i+'-'+j])).filter(a => !a[0][3]);
+    const pct = Math.round(100 * all.filter(a => S.done[a[1]]).length / all.length);
+    let streak = 0;
+    for (let i = Math.min(s.t, DAYS.length - 1); i >= 0; i--) { if (!left(i).length) streak++; else if (i < s.t) break; }
+    const toGo = Math.max(0, EXAM - s.now), d = Math.floor(toGo/864e5), h = Math.floor(toGo/36e5) % 24;
+    banner.className = 'box ' + s.level;
+    banner.innerHTML = `<b>${XMAS?'🎄 ':''}خطة الماسكلو: ${pct}%</b><br>${s.msg}`;
+    let html = `<div class="box ${s.level}"><h3>${XMAS?'🎅 ':''}خطة الماسكلو</h3>فاضل ${d} يوم و ${h} ساعة على الامتحان<br>${s.msg}<div class="bar"><i style="width:${pct}%"></i></div>إنجازك ${pct}% | 🔥 أيام ورا بعض: ${streak}</div>
+      <div class="box">قاعدة اليوم: 50 دقيقة مذاكرة و10 بريك، وبعد 3 ساعات بريك كبير 45 دقيقة. الأساسي ممنوع يتأجل، والإضافي بعده بس.</div>`;
+    DAYS.forEach((tasks, i) => {
+      const startText = S.start[i] || (i ? '10:00' : '17:00');
+      let [hh, mm] = startText.split(':').map(Number), cur = hh*60 + mm, studied = 0, breaks = 0, long = false;
+      const rows = tasks.map((t, j) => {
+        const id = i+'-'+j, from = cur, br = Math.max(10, Math.floor(t[1]/50)*10);
+        cur += t[1]; studied += t[1];
+        const slot = `${clock(from)} - ${clock(cur)}`;
+        let pause = br; if (!long && studied >= 180) { pause = 45; long = true; }
+        cur += pause; if (j < tasks.length - 1) breaks += pause;
+        const tag = t[3] ? '⭐ إضافي' : '📌 أساسي' + (t[2] === 'W' ? ' | Written + MCQ' : t[2] === 'M' ? ' | MCQ' : '');
+        return `<label class="task ${S.done[id]?'ok':''}"><input type="checkbox" data-id="${id}" ${S.done[id]?'checked':''}><span><b dir="auto">${t[0]}</b><small>${tag} | ${t[1]} د | ${slot}</small></span></label>`;
+      }).join('');
+      const done = !left(i).length;
+      const state = done ? 'win' : i < s.t ? 'danger' : i === s.t ? s.level : '';
+      const icon = done ? '✅' : i < s.t ? '❌ متراكم' : i === s.t ? '📍 النهاردة' : '⏳';
+      const need = sum(tasks.filter(t => !t[3]).map(t => t[1]));
+      html += `<details class="box ${state}" data-day="${i}" ${(open[i] ?? i === s.t) ? 'open' : ''}><summary>${icon} يوم ${i+1}: ${date(i).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}</summary>
+        أساسي ${hrs(need)} | إضافي ${hrs(studied-need)} | بريكات حوالي ${hrs(breaks)}<br>هتبدأ الساعة <input type="time" data-start="${i}" value="${startText}">${rows}</details>`;
+    });
+    plan.innerHTML = html + `<div class="box">📅 الثلاثاء 5 يناير 9:30 ص: امتحان Musculoskeletal</div>`;
+    plan.querySelectorAll('details').forEach(el => el.querySelector('summary').onclick = () => { open[el.dataset.day] = !el.open; });
+  }
+
+  plan.onchange = e => {
+    const el = e.target;
+    if (el.dataset.id) S.done[el.dataset.id] = el.checked;
+    else if (el.value) S.start[el.dataset.start] = el.value;
+    save(); render();
+  };
+
+  // Navigation: show the plan, and leave it when any other view is opened
+  const go = goNav;
+  goNav = n => {
+    if (n !== 'plan') { document.body.classList.remove('plan-on'); return go(n); }
+    switchToDashboardView(); document.body.classList.add('plan-on'); setNav('plan'); render(); scrollTo(0, 0);
+  };
+  ['switchToDashboardView','switchToTasksView'].forEach(n => { const f = window[n]; window[n] = (...a) => { document.body.classList.remove('plan-on'); return f(...a); }; });
+  render(); setInterval(() => { if (!plan.contains(document.activeElement)) render(); }, 60000);
+
+  if (!XMAS) return;
+  document.documentElement.classList.add('xmas');
+  const lights = document.createElement('div'); lights.className = 'lights';
+  lights.innerHTML = '<i>🔴</i><i>🟡</i><i>🟢</i><i>🔵</i>'.repeat(5);
+  const header = document.querySelector('header'); if (header) header.appendChild(lights);
+  const deco = document.createElement('div'); deco.style.cssText = 'text-align:center;font-size:1.5rem';
+  deco.textContent = '🎄 ⛄ 🎁 🦌 🎅 🎄'; host.prepend(deco);
+  deco.id = 'xmasDeco';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas'); c.id = 'snow'; document.body.appendChild(c);
+  const g = c.getContext('2d');
+  const size = () => { c.width = innerWidth; c.height = innerHeight; }; size(); addEventListener('resize', size);
+  const flakes = Array.from({length: 60}, () => ({x: Math.random(), y: Math.random(), r: Math.random()*2.2 + .6}));
+  (function fall(time = 0) {
+    g.clearRect(0, 0, c.width, c.height); g.fillStyle = 'rgba(255,255,255,.7)';
+    flakes.forEach(f => {
+      f.y = (f.y + f.r * .0006) % 1;
+      g.beginPath(); g.arc(f.x*c.width + Math.sin(time/1200 + f.r*9)*14, f.y*c.height, f.r, 0, 7); g.fill();
+    });
+    requestAnimationFrame(fall);
+  })();
+})();
+</script>
 </body>
 </html>
