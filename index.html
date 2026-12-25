@@ -2,11 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>دليل كلية الطب | منصة رفيق الدكاترة 🩺</title>
 
   <!-- PWA & Mobile Web App Meta Tags -->
-  <meta name="theme-color" content="#030712">
+  <meta name="theme-color" content="#151c24">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -57,6 +57,7 @@
       min-height: 100vh;
       padding-bottom: 50px;
       overflow-x: hidden;
+      width: 100%;
     }
 
     @keyframes bgMorph {
@@ -78,6 +79,7 @@
     .orb-2 { bottom: -80px; left: -80px; background: var(--teal-glow); }
 
     .app-container {
+      width: 100%;
       max-width: 600px;
       margin: 0 auto;
       padding: 12px;
@@ -122,7 +124,7 @@
     }
 
     .user-greeting {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
       color: #fff;
     }
@@ -138,6 +140,7 @@
       cursor: pointer;
       font-size: 0.75rem;
       transition: all 0.2s;
+      white-space: nowrap;
     }
     .profile-pill:hover { border-color: var(--teal-glow); background: rgba(255,255,255,0.08); }
 
@@ -627,11 +630,11 @@
     }
 
 /* ===== App shell (mobile-first) ===== */
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;width:100%;overflow-x:hidden}
 body{min-height:100dvh;padding-bottom:calc(92px + env(safe-area-inset-bottom));touch-action:manipulation}
 header{padding-top:calc(8px + env(safe-area-inset-top));margin-bottom:12px}
 .header-wrapper{flex-direction:row!important;align-items:center;gap:10px}
-.header-top-row{flex:1}.header-bottom-row{width:auto}
+.header-top-row{flex:1;min-width:0}.header-bottom-row{width:auto;flex:none}
 .header-bottom-row>:not(.feedback-trigger-btn){display:none}
 .feedback-trigger-btn{max-width:none;width:42px;height:42px;flex:none;border-radius:14px}
 .view-selector{display:none}
@@ -1835,30 +1838,54 @@ header,.bottom-nav{background:#151c24!important;border-color:var(--line)!importa
 .bottom-nav button.active,.bottom-nav button.active i{color:var(--teal-glow)!important}
 body.plan-on .app-container>:not(#plan){display:none!important}
 #plan{display:none;padding-bottom:100px;color:var(--text-white)}body.plan-on #plan{display:block}
-.pc{background:var(--bg-card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;line-height:1.7;font-size:.85rem}
+.pc{background:var(--bg-card);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px;line-height:1.65;font-size:.84rem;width:100%}
 .pc.warn{border-color:var(--amber-glow);background:#27231a}.pc.danger{border:2px solid var(--rose-glow);background:#2c1b1e}.pc.win{border-color:var(--emerald-glow);background:#1a2a22}
-.hero{display:flex;gap:14px;align-items:center}.hero h2{font-size:1.15rem;margin:0}.hero small,.meta{color:var(--text-dim)}
-.ring{width:84px;height:84px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal-glow) calc(var(--p)*1%),var(--raised) 0)}
-.ring b{width:66px;height:66px;border-radius:50%;background:var(--bg-card);display:grid;place-items:center;font-size:1.1rem}
+.hero{display:flex;gap:14px;align-items:center}.hero h2{font-size:1.1rem;margin:0}.hero small,.meta{color:var(--text-dim)}
+.ring{width:78px;height:78px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal-glow) calc(var(--p)*1%),var(--raised) 0)}
+.ring b{width:60px;height:60px;border-radius:50%;background:var(--bg-card);display:grid;place-items:center;font-size:1.05rem}
 .bar{height:6px;background:var(--raised);border-radius:9px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--c,var(--teal-glow));transition:width .3s}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
-.days button{flex:none;width:60px;padding:8px 0;border-radius:14px;border:1px solid var(--line);background:var(--bg-card);color:var(--text-dim);font-size:.7rem}
-.days button b{display:block;font-size:1.15rem;color:var(--text-white)}.days button.on{border:2px solid var(--teal-glow);background:var(--raised)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.days button{flex:none;width:58px;padding:8px 0;border-radius:14px;border:1px solid var(--line);background:var(--bg-card);color:var(--text-dim);font-size:.7rem;cursor:pointer}
+.days button b{display:block;font-size:1.1rem;color:var(--text-white)}.days button.on{border:2px solid var(--teal-glow);background:var(--raised)}
 .days button.late{border-color:var(--rose-glow)}.days button.full{background:#1d3028}
-.tk{display:flex;gap:12px;background:var(--bg-card);border:1px solid var(--line);border-inline-start:4px solid var(--c);border-radius:16px;padding:13px;margin-bottom:8px;cursor:pointer}
-.tk input{appearance:none;width:26px;height:26px;flex:none;border:2px solid var(--text-dim);border-radius:50%;display:grid;place-items:center}
-.tk input:checked{background:var(--teal-glow);border-color:var(--teal-glow)}.tk input:checked::after{content:'✓';color:#0d1618;font-weight:700}
-.tk b{display:block;font-size:.92rem;text-align:start}.tk p{margin:3px 0 8px;font-size:.78rem;color:var(--text-dim);text-align:start;line-height:1.6}
-.tk.ok{opacity:.55}.tk.ok b{text-decoration:line-through}
-.tg{display:inline-block;font-size:.66rem;font-weight:600;padding:2px 9px;border-radius:999px;margin:0 0 4px 4px;border:1px solid var(--t);color:var(--t)}
-.when{font-size:.72rem;color:var(--text-dim);margin-top:4px}
+
+/* Task cards & Priority highlight */
+.tk{display:flex;gap:12px;background:var(--bg-card);border:1px solid var(--line);border-inline-start:4px solid var(--sky-glow);border-radius:16px;padding:13px;margin-bottom:9px;cursor:pointer;transition:transform .2s ease, opacity .2s ease, border-color .25s ease}
+.tk:active{transform:scale(.99)}
+.tk input{appearance:none;width:24px;height:24px;flex:none;border:2px solid var(--text-dim);border-radius:50%;display:grid;place-items:center;margin-top:2px;transition:all .2s}
+.tk input:checked{background:var(--teal-glow);border-color:var(--teal-glow)}.tk input:checked::after{content:'✓';color:#0d1618;font-weight:700;font-size:.82rem}
+.tk b{display:block;font-size:.9rem;text-align:start;line-height:1.45}.tk p{margin:3px 0 8px;font-size:.76rem;color:var(--text-dim);text-align:start;line-height:1.55}
+.tk.ok{opacity:.5;border-color:var(--line)!important;background:var(--bg-card)!important;animation:none!important}.tk.ok b{text-decoration:line-through}
+
+/* High priority (Written) */
+.tk.prio{border-color:rgba(227,183,104,.4);border-inline-start:4px solid var(--amber-glow);background:linear-gradient(135deg,rgba(227,183,104,.09) 0%,var(--bg-card) 58%)}
+.tk.prio:not(.ok){animation:prioCard 3s ease-in-out infinite}
+@keyframes prioCard{0%,100%{box-shadow:0 0 0 0 rgba(227,183,104,0)}50%{box-shadow:0 0 16px -4px rgba(227,183,104,.28)}}
+
+/* Tags: Written / MCQ Only */
+.tg{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--t);color:var(--t);background:rgba(255,255,255,.02)}
+.tg.tg-w{--t:var(--amber-glow);background:rgba(227,183,104,.14);border-width:1.5px;animation:prioTag 2.4s ease-in-out infinite}
+.tg.tg-m{--t:var(--sky-glow);background:rgba(134,180,232,.08)}
+.tk.ok .tg.tg-w{animation:none}
+@keyframes prioTag{0%,100%{box-shadow:0 0 0 0 rgba(227,183,104,.32)}50%{box-shadow:0 0 0 5px rgba(227,183,104,0)}}
+
+.when{font-size:.71rem;color:var(--text-dim);margin-top:6px}
 .brk{text-align:center;font-size:.72rem;color:var(--text-dim);margin:2px 0 10px}
 .lock{text-align:center;padding:34px 18px}.lock i{font-size:1.8rem;color:var(--text-dim);margin-bottom:10px}
+
+@media(max-width:420px){
+  .app-container{padding:10px}
+  .pc{padding:13px;border-radius:16px}
+  .tk{padding:12px 11px;gap:10px}
+  .tk b{font-size:.87rem}
+  .user-greeting{font-size:.88rem}
+  .profile-pill{padding:4px 9px;font-size:.7rem}
+}
 </style>
 <script>
 (() => {
   const EXAM = new Date(2027, 0, 5, 9, 30), KEY = 'med_msk_plan_v2';
-  // id: [subject (u/l = anatomy, h, p), exam (W = written+MCQ, M = MCQ only, Q = written), title, details]
+  // id: [subject (u/l = anatomy, h, p), exam (W = Written, M = MCQ Only, Q = Written), title, details]
   const T = {
     bp:['u','W','Brachial plexus injuries',"Erb's palsy و Klumpke's palsy: الـ roots والأعراض"],
     cub:['u','W','Cubital fossa','Boundaries, roof, floor, contents'],
@@ -1902,8 +1929,6 @@ body.plan-on .app-container>:not(#plan){display:none!important}
   };
   const P = ['bp:45 cub:45 prot:35 vein:25','uln:60 med:60 ctl:40 syn:60 nmt:40','mus:100 q1:50 ecc:45 chg:70','palm:40 bra:35 snuf:30 ret:35 hand:60 smo:60','skin:100 q5:70 pskin:50 gsv:40','ant:60 lat:35 post:45 tib:45 ca:70','fib:50 inv:40 arch:40 hip:30 car:70','knee:75 bone:90 r0:60','r1:120 r2:100 r3:90','r4:100 r5:100 r6:60 r7:50','f1:90 f2:60']
     .map(d => d.split(' ').map(x => { const [id, m] = x.split(':'); return {id, m: +m}; }));
-  const SUB = {u:['Anatomy','Upper limb','--rose-glow'], l:['Anatomy','Lower limb','--rose-glow'], h:['Histology','','--violet'], p:['Physiology','','--emerald-glow']};
-  const EX = {W:['Written + MCQ','--amber-glow'], M:['MCQ Only','--sky-glow'], Q:['Written','--amber-glow']};
   let S = {done:{}, start:{}};
   try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY))); } catch (e) {}
   const date = i => new Date(2026, 11, 25 + i);
@@ -1912,7 +1937,6 @@ body.plan-on .app-container>:not(#plan){display:none!important}
   const pct = a => Math.round(100 * sum(a.filter(t => S.done[t.id])) / sum(a));
   const hrs = m => `${Math.floor(m/60)} س ${m%60 ? (m%60) + ' د' : ''}`;
   const clock = m => `${Math.floor(m/60)%12||12}:${String(m%60).padStart(2,'0')} ${m%1440<720?'ص':'م'}`;
-  const tag = (text, color) => `<span class="tg" style="--t:var(${color})">${text}</span>`;
   const bar = (p, c='--teal-glow') => `<div class="bar" style="--c:var(${c})"><i style="width:${p}%"></i></div>`;
   let sel = null;
 
@@ -1949,8 +1973,12 @@ body.plan-on .app-container>:not(#plan){display:none!important}
     let [h, m] = startText.split(':').map(Number), at = h*60 + m, studied = 0, pauses = 0, long = false;
     const rows = P[i].map((t, j) => {
       const [sub, ex, title, info] = T[t.id], from = at; at += t.m; studied += t.m;
-      let html = `<label class="tk ${S.done[t.id]?'ok':''}" style="--c:var(${SUB[sub][2]})"><input type="checkbox" data-id="${t.id}" ${S.done[t.id]?'checked':''}><div style="flex:1"><b dir="auto">${title}</b><p dir="auto">${info}</p>
-        ${tag(SUB[sub][0], SUB[sub][2])}${SUB[sub][1] ? tag(SUB[sub][1], '--text-dim') : ''}${tag(EX[ex][0], EX[ex][1])}${tag(/^[rf]\d/.test(t.id) ? 'مراجعة' : 'مذاكرة', '--teal-glow')}${ex !== 'M' ? tag('أولوية عالية', '--rose-glow') : ''}
+      const isWritten = ex !== 'M';
+      const onlyTag = isWritten
+        ? `<span class="tg tg-w"><i class="fa-solid fa-pen-nib"></i> Written</span>`
+        : `<span class="tg tg-m"><i class="fa-regular fa-circle-check"></i> MCQ Only</span>`;
+      let html = `<label class="tk ${isWritten ? 'prio' : ''} ${S.done[t.id]?'ok':''}"><input type="checkbox" data-id="${t.id}" ${S.done[t.id]?'checked':''}><div style="flex:1;min-width:0"><b dir="auto">${title}</b><p dir="auto">${info}</p>
+        ${onlyTag}
         <div class="when"><i class="fa-regular fa-clock"></i> ${clock(from)} - ${clock(at)} (${t.m} د)</div></div></label>`;
       if (j < P[i].length - 1) {
         let br = Math.max(10, Math.floor(t.m/50)*10);
@@ -1966,7 +1994,7 @@ body.plan-on .app-container>:not(#plan){display:none!important}
       <div class="meta">مذاكرة ${hrs(sum(P[i]))} | بريك ${hrs(pauses)} | هتخلص ${clock(at)}${i === 10 ? '<br>نام قبل 11 وجهز أدواتك' : ''}</div>
       هتبدأ الساعة <input type="time" class="form-ctrl" style="width:auto" data-start="${i}" value="${startText}"></div>${rows}`;
     const strips = plan.querySelector('.days'), on = strips.querySelector('.on');
-    if (on.offsetParent) strips.scrollLeft += on.getBoundingClientRect().left - strips.getBoundingClientRect().left - 100;
+    if (on && on.offsetParent) strips.scrollLeft += on.getBoundingClientRect().left - strips.getBoundingClientRect().left - 100;
   }
 
   plan.onclick = e => { const b = e.target.closest('[data-day]'); if (b) { sel = +b.dataset.day; render(); } };
