@@ -987,30 +987,14 @@ header{padding-top:calc(8px + env(safe-area-inset-top));margin-bottom:12px}
       { title: "فاينل: Professional practice I", date: "2027-01-21", time: "12:30 م - 01:30 م", day: "الخميس", week: "الأسبوع 18", type: "Final" }
     ];
 
-    const defaultTasks = [
-      { id: 1, text: "Lipid Chemistry (مذاكرة نظري + حل أسئلة)", day: "السبت 17 أكتوبر", completed: false },
-      { id: 2, text: "Protein Chemistry (مذاكرة نظري + حل أسئلة)", day: "الأحد 18 أكتوبر", completed: false },
-      { id: 3, text: "Vitamins + Nucleoprotein Chemistry (مذاكرة نظري + حل أسئلة)", day: "الإثنين 19 أكتوبر", completed: false },
-      { id: 4, text: "Molecular Biology: Replication + DNA repair + Transcription (مذاكرة نظري + حل أسئلة)", day: "الثلاثاء 20 أكتوبر", completed: false },
-      { id: 5, text: "Physiology: Transport 1 & 2 (مذاكرة نظري + حل أسئلة)", day: "الأربعاء 21 أكتوبر", completed: false },
-      { id: 6, text: "Physiology: Hb & Erythropoiesis (مذاكرة نظري + حل أسئلة)", day: "الخميس 22 أكتوبر", completed: false },
-      { id: 7, text: "Physiology: Blood groups & transfusion (مذاكرة نظري + حل أسئلة)", day: "الجمعة 23 أكتوبر", completed: false },
-      { id: 8, text: "Histology: Cytogenetics (مذاكرة نظري + حل أسئلة)", day: "السبت 24 أكتوبر", completed: false },
-      { id: 9, text: "Histology: Epithelial tissue (مذاكرة نظري + حل أسئلة)", day: "الأحد 25 أكتوبر", completed: false },
-      { id: 10, text: "Histology: Connective tissue (مذاكرة نظري + حل أسئلة)", day: "الإثنين 26 أكتوبر", completed: false },
-      { id: 11, text: "Anatomy (All studied topics) - الجزء الأول (مذاكرة نظري + حل أسئلة)", day: "الثلاثاء 27 أكتوبر", completed: false },
-      { id: 12, text: "Anatomy (All studied topics) - الجزء الثاني (مذاكرة نظري + حل أسئلة)", day: "الأربعاء 28 أكتوبر", completed: false },
-      { id: 13, text: "مراجعة عامة وحل امتحان تجريبي (1) (حل شامل وتصحيح الأخطاء)", day: "الخميس 29 أكتوبر", completed: false },
-      { id: 14, text: "حل امتحان تجريبي (2) وتثبيت النقط الصعبة (حل شامل ومراجعة نهائية)", day: "الجمعة 30 أكتوبر", completed: false },
-      { id: 15, text: "مراجعة سريعة جداً للعينات والعناوين الرئيسية (قراءة خفيفة ونوم مبكر)", day: "السبت 31 أكتوبر (ليلة الامتحان)", completed: false }
-    ];
+    const defaultTasks = [];
 
-    let storedLists = JSON.parse(localStorage.getItem('med_task_lists_v10'));
-    let userLists = storedLists || [{ id: 'def_list', name: 'End module revision', items: defaultTasks }];
+    let storedLists = JSON.parse(localStorage.getItem('med_task_lists_v11'));
+    let userLists = storedLists || [{ id: 'def_list', name: 'مهامي', items: defaultTasks }];
 
     let defListInUser = userLists.find(l => l.id === 'def_list');
     if (!defListInUser) {
-      userLists.unshift({ id: 'def_list', name: 'End module revision', items: defaultTasks });
+      userLists.unshift({ id: 'def_list', name: 'مهامي', items: defaultTasks });
     } else if (defListInUser.items.length < defaultTasks.length) {
       defListInUser.items = defaultTasks;
     }
@@ -1590,8 +1574,8 @@ header{padding-top:calc(8px + env(safe-area-inset-top));margin-bottom:12px}
       if (!title) { alert('يرجى كتابة عنوان المهمة!'); return; }
       const activeList = userLists.find(l => l.id === currentActiveListId);
       if (activeList) {
-        activeList.items.push({ id: Date.now(), text: title, day: tempSelectedDayVal, completed: false });
-        localStorage.setItem('med_task_lists_v10', JSON.stringify(userLists));
+        activeList.items.push({ id: Date.now(), text: title.replace(/</g, '&lt;'), day: tempSelectedDayVal, completed: false });
+        localStorage.setItem('med_task_lists_v11', JSON.stringify(userLists));
         document.getElementById('newTaskTitleInput').value = '';
         renderTaskListsView();
       }
@@ -1601,7 +1585,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));margin-bottom:12px}
       const list = userLists.find(l => l.id === listId);
       if (list) {
         const item = list.items.find(i => i.id === taskId);
-        if (item) { item.completed = !item.completed; localStorage.setItem('med_task_lists_v10', JSON.stringify(userLists)); renderTaskListsView(); }
+        if (item) { item.completed = !item.completed; localStorage.setItem('med_task_lists_v11', JSON.stringify(userLists)); renderTaskListsView(); }
       }
     }
 
@@ -1609,7 +1593,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));margin-bottom:12px}
       const list = userLists.find(l => l.id === listId);
       if (list) {
         list.items = list.items.filter(i => i.id !== taskId);
-        localStorage.setItem('med_task_lists_v10', JSON.stringify(userLists));
+        localStorage.setItem('med_task_lists_v11', JSON.stringify(userLists));
         renderTaskListsView();
       }
     }
@@ -1620,7 +1604,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));margin-bottom:12px}
         const newList = { id: 'list_' + Date.now(), name: listName.trim(), items: [] };
         userLists.push(newList);
         currentActiveListId = newList.id;
-        localStorage.setItem('med_task_lists_v10', JSON.stringify(userLists));
+        localStorage.setItem('med_task_lists_v11', JSON.stringify(userLists));
         renderTaskListsView();
       }
     }
@@ -2191,6 +2175,23 @@ body.plan-on #plan { display: block; }
   .tk { padding: 10px; gap: 9px; }
   .tk b { font-size: 0.84rem; }
 }
+html,body{overflow-x:hidden}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+input,textarea,select{font-size:16px!important}.tk>div{min-width:0;overflow-wrap:anywhere}
+.pc,.tk{box-shadow:0 6px 18px #00000026}.ring b,.days button,.when{font-variant-numeric:tabular-nums}
+.days button,.tk,.bottom-nav button,.view-btn{transition:transform .2s,opacity .2s,border-color .2s,background-color .2s}
+.days button:active,.tk:active,.bottom-nav button:active,.view-btn:active{transform:scale(.96)}
+@media(max-width:380px){.pc{padding:13px}.ring{width:70px;height:70px}.ring b{width:54px;height:54px;font-size:.95rem}}
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+.anim>.pc,.anim>.tk,.anim>.brk{animation:rise .45s cubic-bezier(.2,.8,.2,1) backwards}
+.anim>:nth-child(2){animation-delay:.05s}.anim>:nth-child(4){animation-delay:.1s}.anim>:nth-child(5){animation-delay:.15s}.anim>:nth-child(n+6){animation-delay:.2s}
+.anim .ring{animation:sweep 1s ease-out}.anim .bar i{animation:grow .8s ease-out}
+.tk.pop input{animation:pop .4s}.pc.win{animation:glow 1.8s ease 2}
+#mainDashboardView,#tasksPageView,#examsPageView{animation:rise .35s ease}
+.lock i{animation:pop .6s .2s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes sweep{from{--p:0}}@keyframes grow{from{width:0}}
+@keyframes pop{50%{transform:scale(1.35)}}@keyframes glow{50%{box-shadow:0 0 22px #93c98f66}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>
 (() => {
@@ -2209,19 +2210,19 @@ body.plan-on #plan { display: block; }
     ret:['u','M','Extensor retinaculum','الـ6 compartments والـ tendons في كل واحد'],
     hand:['u','M','Intrinsic muscles of hand','Thenar, lumbricals, interossei: actions & nerve supply'],
     gsv:['l','W','Great saphenous vein','Beginning, end, tributaries, valves'],
-    ant:['l','W','Anterior compartment of leg','Dorsiflexors + anterior tibial & dorsalis pedis arteries'],
+    ant:['l','W','Anterior compartment of leg','Dorsiflexors (actions & nerve supply) + anterior tibial & dorsalis pedis arteries'],
     lat:['l','W','Lateral compartment of leg','Eversion muscles: actions & nerve supply'],
     post:['l','W','Posterior compartment of leg','Plantar flexors: actions & nerve supply'],
-    tib:['l','M','Tibial nerve','Roots, course, branches, supply, clinical injuries'],
-    fib:['l','W','Common fibular nerve','Roots, course, branches, supply, clinical injuries'],
-    inv:['l','W','Inversion & eversion','Muscles, nerve supply, joints involved'],
+    tib:['l','M','Tibial nerve','Roots, course, branches, motor & sensory supply, clinical injuries'],
+    fib:['l','W','Common fibular nerve','Roots, course, branches, motor & sensory supply, clinical injuries'],
+    inv:['l','W','Inversion & eversion','Responsible muscles, actions, nerve supply, joints involved'],
     arch:['l','M','Foot arches','Longitudinal & transverse, supports, keystone'],
     hip:['l','M','Hip joint','Type, articular surfaces'],
-    knee:['l','M','Knee joint','Surfaces, menisci, movements, unlocking, ACL & PCL'],
+    knee:['l','M','Knee joint','Type, articular surfaces, menisci, movements, unlocking, ACL & PCL (attachments & functions)'],
     car:['h','M','Cartilage','صفحات 130 - 137'], bone:['h','M','Bone','صفحات 138 - 147'],
     mus:['h','W','Muscle','صفحات 153 - 160'], skin:['h','W','Skin','صفحات 161 - 172 (الشعر والأظافر محذوفين)'],
     q1:['h','Q','Written questions 1-4','Skeletal muscle (LM), (EM), motor end plate, muscle spindle'],
-    q5:['h','Q','Written questions 5-10','Keratinocytes, non-keratinocytes, melanocytes, Langerhans, sweat & sebaceous glands'],
+    q5:['h','Q','Written questions 5-10','5) 5 layers of keratinocytes + describe a layer 6) Non-keratinocytes types + the responsible cell 7) Melanocytes 8) Langerhans cell 9) Sweat glands 10) Sebaceous glands'],
     prot:['p','M','Muscle proteins','MCQ'], syn:['p','W','Synaptic transmission','Written + MCQ'],
     nmt:['p','M','Neuromuscular transmission','MCQ'], ecc:['p','M','Excitation-contraction coupling','MCQ'],
     chg:['p','W','Changes accompanying muscle contraction','Written + MCQ'], smo:['p','W','Smooth muscle','Written + MCQ'],
@@ -2237,18 +2238,18 @@ body.plan-on #plan { display: block; }
     f1:['u','W','لفة أخيرة على الـ Written','Anatomy + Histology + Physiology: العناوين والرسومات'],
     f2:['p','M','لفة أخيرة على MCQ Only','النقط اللي علمت عليها وإنت بتذاكر']
   };
-  const P = ['bp:45 cub:45 prot:35 vein:25','uln:60 med:60 ctl:40 syn:60 nmt:40','mus:100 q1:50 ecc:45 chg:70','palm:40 bra:35 snuf:30 ret:35 hand:60 smo:60','skin:100 q5:70 pskin:50 gsv:40','ant:60 lat:35 post:45 tib:45 ca:70','fib:50 inv:40 arch:40 hip:30 car:70','knee:75 bone:90 r0:60','r1:120 r2:100 r3:90','r4:100 r5:100 r6:60 r7:50','f1:90 f2:60']
+  const P = ['bp:45 cub:45 prot:35 vein:25 uln:60 syn:60','med:60 ctl:40 mus:100 nmt:40 ret:35','q1:50 ecc:45 chg:70 palm:40 bra:35 snuf:30','hand:60 smo:60 skin:100 pskin:50','q5:70 gsv:40 ant:60 lat:35 post:45','tib:45 fib:50 ca:70 inv:40 car:70','knee:75 hip:30 arch:40 bone:90','r1:120 r2:100 r3:90','r4:100 r5:100 r6:60 r7:50','f1:90 f2:60']
     .map(d => d.split(' ').map(x => { const [id, m] = x.split(':'); return {id, m: +m}; }));
   let S = {done:{}, start:{}};
   try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY))); } catch (e) {}
-  const date = i => new Date(2026, 11, 25 + i);
+  const date = i => new Date(2026, 11, 26 + i);
   const sum = a => a.reduce((x, t) => x + t.m, 0);
   const rest = i => P[i].filter(t => !S.done[t.id]);
   const pct = a => Math.round(100 * sum(a.filter(t => S.done[t.id])) / sum(a));
   const hrs = m => `${Math.floor(m/60)} س ${m%60 ? (m%60) + ' د' : ''}`;
   const clock = m => `${Math.floor(m/60)%12||12}:${String(m%60).padStart(2,'0')} ${m%1440<720?'ص':'م'}`;
   const bar = (p, c='--teal-glow') => `<div class="bar" style="--c:var(${c})"><i style="width:${p}%"></i></div>`;
-  let sel = null;
+  let sel = null, shown = null, just = null;
 
   const plan = document.createElement('div'); plan.id = 'plan';
   const banner = document.createElement('div');
@@ -2274,12 +2275,13 @@ body.plan-on #plan { display: block; }
     const s = status(), all = P.flat(), total = pct(all);
     const cur = Math.min(P.length - 1, Math.max(0, s.t));
     const i = sel ?? cur, days = Math.ceil(Math.max(0, EXAM - s.now) / 864e5);
+    plan.classList.toggle('anim', shown !== i); shown = i;
     banner.className = 'pc ' + s.level;
     banner.innerHTML = `<b>خطة الماسكلو: ${total}%</b>${bar(total)}${s.msg}`;
     const subjects = [['Anatomy','ul','--rose-glow'],['Histology','h','--violet'],['Physiology','p','--emerald-glow']]
       .map(([name, keys, c]) => { const p = pct(all.filter(t => keys.includes(T[t.id][0]))); return `<div class="meta">${name} ${p}%</div>${bar(p, c)}`; }).join('');
     const strip = P.map((_, k) => `<button data-day="${k}" class="${k===i?'on':''} ${!rest(k).length?'full':k<s.t?'late':''}">${date(k).toLocaleDateString('ar-EG',{weekday:'short'})}<b>${date(k).getDate()}</b>${pct(P[k])}%</button>`).join('');
-    const startText = S.start[i] || (i ? '10:00' : '17:00');
+    const startText = S.from?.[i] || (i ? '10:00' : '12:00');
     let [h, m] = startText.split(':').map(Number), at = h*60 + m, studied = 0, pauses = 0, long = false;
     const rows = P[i].map((t, j) => {
       const [sub, ex, title, info] = T[t.id], from = at; at += t.m; studied += t.m;
@@ -2287,7 +2289,7 @@ body.plan-on #plan { display: block; }
       const onlyTag = isWritten
         ? `<span class="tg tg-w"><i class="fa-solid fa-pen-nib"></i> Written</span>`
         : `<span class="tg tg-m"><i class="fa-regular fa-circle-check"></i> MCQ Only</span>`;
-      let html = `<label class="tk ${isWritten ? 'prio' : ''} ${S.done[t.id]?'ok':''}"><input type="checkbox" data-id="${t.id}" ${S.done[t.id]?'checked':''}><div style="flex:1;min-width:0"><b dir="auto">${title}</b><p dir="auto">${info}</p>
+      let html = `<label class="tk ${isWritten ? 'prio' : ''} ${S.done[t.id]?'ok':''} ${just===t.id?'pop':''}"><input type="checkbox" data-id="${t.id}" ${S.done[t.id]?'checked':''}><div style="flex:1;min-width:0"><b dir="auto">${title}</b><p dir="auto">${info}</p>
         ${onlyTag}
         <div class="when"><i class="fa-regular fa-clock"></i> ${clock(from)} - ${clock(at)} (${t.m} د)</div></div></label>`;
       if (j < P[i].length - 1) {
@@ -2301,16 +2303,18 @@ body.plan-on #plan { display: block; }
     plan.innerHTML = `<div class="pc ${s.level}"><div class="hero"><div class="ring" style="--p:${total}"><b>${total}%</b></div><div><h2>Musculoskeletal Final</h2><small>الثلاثاء 5 يناير، 9:30 ص<br>فاضل ${days} يوم</small></div></div><p>${s.msg}</p></div>
       <div class="pc">${subjects}</div><div class="days">${strip}</div>
       <div class="pc"><b>${date(i).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}</b>${bar(pct(P[i]))}
-      <div class="meta">مذاكرة ${hrs(sum(P[i]))} | بريك ${hrs(pauses)} | هتخلص ${clock(at)}${i === 10 ? '<br>نام قبل 11 وجهز أدواتك' : ''}</div>
+      <div class="meta">مذاكرة ${hrs(sum(P[i]))} | بريك ${hrs(pauses)} | هتخلص ${clock(at)}${i === P.length - 1 ? '<br>نام قبل 11 وجهز أدواتك' : ''}</div>
       هتبدأ الساعة <input type="time" class="form-ctrl" style="width:auto" data-start="${i}" value="${startText}"></div>${rows}`;
     const strips = plan.querySelector('.days'), on = strips.querySelector('.on');
-    if (on && on.offsetParent) strips.scrollLeft += on.getBoundingClientRect().left - strips.getBoundingClientRect().left - 100;
+    const r = on.getBoundingClientRect(), box = strips.getBoundingClientRect();
+    if (on.offsetParent) strips.scrollLeft += r.left + r.width / 2 - box.left - box.width / 2;
   }
 
   plan.onclick = e => { const b = e.target.closest('[data-day]'); if (b) { sel = +b.dataset.day; render(); } };
   plan.onchange = e => {
     const el = e.target;
-    if (el.dataset.id) S.done[el.dataset.id] = el.checked; else if (el.value) S.start[el.dataset.start] = el.value;
+    just = el.dataset.id || null;
+    if (el.dataset.id) S.done[el.dataset.id] = el.checked; else if (el.value) (S.from ||= {})[el.dataset.start] = el.value;
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (err) {}
     render();
   };
@@ -2318,15 +2322,20 @@ body.plan-on #plan { display: block; }
   const go = goNav;
   goNav = n => {
     if (n !== 'plan') { document.body.classList.remove('plan-on'); return go(n); }
-    switchToDashboardView(); document.body.classList.add('plan-on'); setNav('plan'); render(); scrollTo(0, 0);
+    shown = null; switchToDashboardView(); document.body.classList.add('plan-on'); setNav('plan'); render(); scrollTo(0, 0);
   };
-  ['switchToDashboardView','switchToTasksView'].forEach(n => { const f = window[n]; window[n] = (...a) => { document.body.classList.remove('plan-on'); return f(...a); }; });
+  ['switchToDashboardView','switchToTasksView','switchToExamsView'].forEach(n => { const f = window[n]; window[n] = (...a) => { document.body.classList.remove('plan-on'); return f(...a); }; });
 
   // Lectures are locked for now: restore by removing this override
   renderScheduleTimeline = () => { document.getElementById('mainTimelineList').innerHTML = '<div class="pc lock"><i class="fa-solid fa-lock"></i><br><b>جدول المحاضرات مقفول</b><br><span class="meta">مفيش محاضرات حاليًا. ركز في الفاينل.</span></div>'; document.getElementById('scheduleFilterControls').style.display = 'none'; };
   document.getElementById('btnSchedTab').innerHTML = '<i class="fa-solid fa-lock"></i> المحاضرات (مقفول)';
   switchTab('exams');
 
+  const menu = document.querySelector('[onclick*="setTaskDay"]')?.parentElement;
+  if (menu) {
+    const names = ['عام', ...Array.from({length: 14}, (_, k) => { const d = new Date(); d.setDate(d.getDate() + k); return d.toLocaleDateString('ar-EG', {weekday:'long', day:'numeric', month:'long'}); })];
+    menu.innerHTML = names.map(n => `<div class="custom-dropdown-item" onclick="setTaskDay('${n}')">${n}</div>`).join('');
+  }
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#151c24');
   render(); setInterval(() => { if (!plan.contains(document.activeElement)) render(); }, 60000);
 })();
